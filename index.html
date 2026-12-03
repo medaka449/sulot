@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>小役カウンター v1.1.796</title>
+<title>小役カウンター v1.1.797</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -258,7 +258,7 @@ body:has(.counterGrid.kabaneriFortuneGrid) .counterGrid.kabaneriFortuneGrid{marg
 
 </main>
 <section id="entryModeScreen" hidden aria-label="入力モード選択"><h1>モードを選択</h1><button id="entryCounter" type="button">カウンターモード</button><button id="entryIncome" type="button">収支入力</button></section>
-<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.796</div></section>
+<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.797</div></section>
 <div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><div class="label" id="modalTitle">機種を追加</div><div style="display:flex;gap:8px;align-items:center"><button id="manageAdd" class="headerBtn" type="button" style="display:none">＋</button><button id="manageEdit" class="headerBtn" type="button" style="display:none">編集</button><button id="closeTop" class="headerBtn" type="button">閉じる</button></div></div><div style="margin-top:7px"><input id="newMachine" maxlength="40" placeholder="例：マイジャグラーV"></div><div class="sheetRow"><button id="close">閉じる</button><button class="primary" id="add">追加</button></div><div id="machines"></div><div id="modeSettings" style="display:none"></div><div id="historyView" style="display:none"></div></div></div>
 <script>
 // スマホの意図しない拡大を防止
@@ -349,6 +349,21 @@ Object.keys(state.machines||{}).forEach(n=>state.machines[n]=normalizeMachine(st
    delete state.machines[legacy];
  }
  if(!state.machines[name])state.machines[name]=normalizeMachine({modes:{通常:{...blankData(),counters:[]}},modeOrder:['通常'],settingLevels:[1,2,3,4,5,6]});
+
+ const m=state.machines[name];
+ const groups=[["通常",[["ART初当たり",[468.6,451.2,408.8,351.5,314.2,279.8],"#dc2626",true],["超自然災害モード",[287.2,277.6,255.6,230.3,212.6,197.8],"#2563eb",false],["ART直撃",[],"#9333ea"],["解放の刻",[],"#64748b"]]],["小役・ボーナス（通常＋ART）",[["BIG",[385.5,385.5,378.8,372.4,368.2,364.1],"#dc2626",true],["REG",[414.8,409.6,402.1,385.5,376.6,364.1],"#2563eb",true],["特戦四課リプレイ",[10922.7,9362.3,8192,7281.8,6553.6,5461.3],"#9333ea",false],["強チェリー",[481.9,481.9,481.9,468.1,468.1,455.1],"#ef4444",false],["弱チャンス目",[136.5,136.5,136,136,135.4,134.8],"#eab308",false]]],["アイキャッチ",["白背景","黒背景","白叡（奇数示唆）","乱紅蓮（偶数示唆）","神楽と黄泉（2以上）","神楽と黄泉と管狐（6）"]],["ボーナス終了画面",["携帯電話","幼少期（2以上）","私服（4以上）","水着（6）"]],["ART終了画面",["超災対策室","神楽と黄泉（2以上）","黄泉と冥（4以上）","踏切（ED後）"]],["殺生石ランプ",["青（奇数示唆）","黄（偶数示唆）","緑（奇数・高設定示唆）","赤（偶数・高設定示唆）","紫（4以上）","三途河カラー（5以上）","虹（6）"]]];
+ for(const [mode,items] of groups){
+   const d=m.modes[mode]||(m.modes[mode]={...blankData(),counters:[],layout:'2'});
+   if(!m.modeOrder.includes(mode))m.modeOrder.push(mode);
+   for(const item of items){
+     const [label,rates,color,trend]=typeof item==='string'?[item,[],'#64748b',false]:item;
+     const c=d.counters.find(x=>x.name===label)||{name:label,count:0};
+     Object.assign(c,{color,settingRates:rates.map(x=>'1/'+x),includeTrend:!!trend,countOnly:!rates.length,gameFormula:'総ゲーム-打ち始め'});
+     if(!d.counters.includes(c))d.counters.push(c);
+   }
+   d.layout='2';
+   normalizeData(d);
+ }
  localStorage.setItem(KEY,JSON.stringify(state));
 }
 const KOMON_KATSU2_MACHINE='S黄門ちゃま喝2';
