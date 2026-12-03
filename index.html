@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>小役カウンター v1.1.793</title>
+<title>小役カウンター v1.1.794</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -258,7 +258,7 @@ body:has(.counterGrid.kabaneriFortuneGrid) .counterGrid.kabaneriFortuneGrid{marg
 
 </main>
 <section id="entryModeScreen" hidden aria-label="入力モード選択"><h1>モードを選択</h1><button id="entryCounter" type="button">カウンターモード</button><button id="entryIncome" type="button">収支入力</button></section>
-<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.793</div></section>
+<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.794</div></section>
 <div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><div class="label" id="modalTitle">機種を追加</div><div style="display:flex;gap:8px;align-items:center"><button id="manageAdd" class="headerBtn" type="button" style="display:none">＋</button><button id="manageEdit" class="headerBtn" type="button" style="display:none">編集</button><button id="closeTop" class="headerBtn" type="button">閉じる</button></div></div><div style="margin-top:7px"><input id="newMachine" maxlength="40" placeholder="例：マイジャグラーV"></div><div class="sheetRow"><button id="close">閉じる</button><button class="primary" id="add">追加</button></div><div id="machines"></div><div id="modeSettings" style="display:none"></div><div id="historyView" style="display:none"></div></div></div>
 <script>
 // スマホの意図しない拡大を防止
@@ -1558,7 +1558,7 @@ function render(){
   document.querySelector('.topGrid').style.display=hideGamesRow?'none':'';
   const d=displayData();
   document.getElementById("gamesInput").value=d.games;document.getElementById("startGamesInput").value=d.startGames||0;
-  const root=document.getElementById("counters");root.className='counterGrid '+(d.layout==='first2four3five1'?'firstTwoFourThreeFiveOne':d.layout==='first2four3'?'firstTwoFourThree':'');if(state.selected===HOKUTO_MACHINE && displayMode==='通常・AT' && !combined)root.classList.add('hokutoNormalGrid');if(state.selected.includes('マイジャグラー'))root.classList.add('myJugglerTightRows');if([KABANERI_MACHINE,ORIGINAL_KABANERI_MACHINE].includes(state.selected) && displayMode==='通常' && !combined)root.classList.add('kabaneriNormalExtra');if(state.selected===BIOHAZARD_RE3_MACHINE && displayMode==='通常' && !combined)root.classList.add('bioRe3Grid');if(state.selected===BIOHAZARD_RE3_MACHINE && displayMode==='CZ' && !combined)root.classList.add('bioRe3CzTable');if(state.selected===ONIMUSHA2_MACHINE && displayMode==='AT終了画面' && !combined)root.classList.add('oniEndScreenGrid');if(state.selected===KABANERI_MACHINE && displayMode==='キャラ紹介・ボイス' && !combined)root.classList.add('kabaneriOmikuji');if(state.selected===KABANERI_MACHINE && displayMode==='おみくじ' && !combined)root.classList.add('kabaneriFortuneGrid');if(state.selected===MONSTER_HUNTER_RISE_MACHINE && displayMode==='アイルーだるま落とし' && !combined){
+  const root=document.getElementById("counters");root.className='counterGrid '+(d.layout==='first2four3five1'?'firstTwoFourThreeFiveOne':d.layout==='first2four3'?'firstTwoFourThree':'');if(state.selected===HOKUTO_MACHINE && displayMode==='通常・AT' && !combined)root.classList.add('hokutoNormalGrid');if((state.selected.includes('マイジャグラー') && state.selected!=='マイジャグラーV'))root.classList.add('myJugglerTightRows');if([KABANERI_MACHINE,ORIGINAL_KABANERI_MACHINE].includes(state.selected) && displayMode==='通常' && !combined)root.classList.add('kabaneriNormalExtra');if(state.selected===BIOHAZARD_RE3_MACHINE && displayMode==='通常' && !combined)root.classList.add('bioRe3Grid');if(state.selected===BIOHAZARD_RE3_MACHINE && displayMode==='CZ' && !combined)root.classList.add('bioRe3CzTable');if(state.selected===ONIMUSHA2_MACHINE && displayMode==='AT終了画面' && !combined)root.classList.add('oniEndScreenGrid');if(state.selected===KABANERI_MACHINE && displayMode==='キャラ紹介・ボイス' && !combined)root.classList.add('kabaneriOmikuji');if(state.selected===KABANERI_MACHINE && displayMode==='おみくじ' && !combined)root.classList.add('kabaneriFortuneGrid');if(state.selected===MONSTER_HUNTER_RISE_MACHINE && displayMode==='アイルーだるま落とし' && !combined){
     root.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
     root.classList.remove('kegareFourColumns');
   }else if(state.selected==='S新ハナビ' && displayMode==='BB・RT' && !combined){
@@ -2123,8 +2123,19 @@ function render(){
     return;
   }
   if(d.layout==='memo'){const memo=document.createElement('textarea');memo.className='memoBox';memo.placeholder='ここに自由にメモを書けます';memo.value=d.memo;memo.addEventListener('input',()=>{d.memo=memo.value;localStorage.setItem(KEY,JSON.stringify(state))});root.appendChild(memo);return}
+  if(state.selected==='マイジャグラーV' && displayMode==='通常' && !combined){
+    const names=['ブドウ','単独BIG','チェリーBIG','単独REG','チェリーREG'];
+    const old=d.counters||[];
+    d.counters=names.map((name,i)=>{
+      const c=old.find(x=>x.name===name || (i===0 && x.name==='ぶどう')) || {name,count:0,color:i===0?'#22c55e':i<3?'#ef4444':'#3b82f6'};
+      return {...c,name,gameFormula:'総ゲーム-打ち始め'};
+    });
+    d.layout='first1';
+    normalizeData(d);
+    localStorage.setItem(KEY,JSON.stringify(state));
+  }
   // マイジャグラー: チェリーの下にボーナス4種類を常設
-  if(state.selected.includes('マイジャグラー') && !combined && d.layout!=='memo'){
+  if((state.selected.includes('マイジャグラー') && state.selected!=='マイジャグラーV') && !combined && d.layout!=='memo'){
     const bonusNames=['単独BIG','チェリーBIG','単独REG','チェリーREG'];
     let changed=false;
     bonusNames.forEach(name=>{if(!d.counters.some(item=>String(item.name||'').trim()===name)){d.counters.push({name,count:0});changed=true}});
@@ -2343,7 +2354,7 @@ const target=currentData().counters.includes(c)?c:currentData().counters[counter
     }
   }
   // ベル＋スイカを一つのカウンターとして操作（既存カウントは合算して表示）
-  if(state.selected.includes('マイジャグラー') && !rateSettingActive && !combined){
+  if((state.selected.includes('マイジャグラー') && state.selected!=='マイジャグラーV') && !rateSettingActive && !combined){
     const names=countersToRender.map(item=>String(item.name||'').trim());
     const bellIndex=names.indexOf('ベル'),suikaIndex=names.indexOf('スイカ');
     if(bellIndex>=0 && suikaIndex>=0){
@@ -2385,7 +2396,7 @@ const target=currentData().counters.includes(c)?c:currentData().counters[counter
       cards[suikaIndex].remove();
     }
   }
-  if(state.selected==='Sファンキージャグラー2' && displayMode==='通常' && !combined){
+  if(['Sファンキージャグラー2','マイジャグラーV'].includes(state.selected) && displayMode==='通常' && !combined){
     root.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
     for(const card of Array.from(root.children)){
       if(!card.classList.contains('counter'))continue;
@@ -2395,7 +2406,7 @@ const target=currentData().counters.includes(c)?c:currentData().counters[counter
     }
   }
   // マイジャグラーのチェリーを横幅いっぱいの独立した長いカウンターにする
-  if(state.selected.includes('マイジャグラー') && !rateSettingActive){
+  if((state.selected.includes('マイジャグラー') && state.selected!=='マイジャグラーV') && !rateSettingActive){
     const cherryNames=new Set(['チェリー','角チェリー','単独チェリー']);
     const cherryIndex=countersToRender.findIndex(item=>cherryNames.has(String(item.name||'').trim()));
     if(cherryIndex>=0){
@@ -2403,7 +2414,7 @@ const target=currentData().counters.includes(c)?c:currentData().counters[counter
       if(cherryCard)cherryCard.classList.add('myJugglerCherryWide');
     }
   }
-  if(state.selected.includes('マイジャグラー') && !rateSettingActive && d.layout!=='memo'){
+  if((state.selected.includes('マイジャグラー') && state.selected!=='マイジャグラーV') && !rateSettingActive && d.layout!=='memo'){
     const bonusNames=['単独BIG','チェリーBIG','単独REG','チェリーREG'];
     const cards=Array.from(root.children);
     const bonusCards=bonusNames.map(name=>cards.find(el=>el.classList.contains('counter')&&el.querySelector('.name')?.textContent===name));
