@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>小役カウンター v1.1.799</title>
+<title>小役カウンター v1.1.800</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -258,7 +258,7 @@ body:has(.counterGrid.kabaneriFortuneGrid) .counterGrid.kabaneriFortuneGrid{marg
 
 </main>
 <section id="entryModeScreen" hidden aria-label="入力モード選択"><h1>モードを選択</h1><button id="entryCounter" type="button">カウンターモード</button><button id="entryIncome" type="button">収支入力</button></section>
-<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.799</div></section>
+<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.800</div></section>
 <div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><div class="label" id="modalTitle">機種を追加</div><div style="display:flex;gap:8px;align-items:center"><button id="manageAdd" class="headerBtn" type="button" style="display:none">＋</button><button id="manageEdit" class="headerBtn" type="button" style="display:none">編集</button><button id="closeTop" class="headerBtn" type="button">閉じる</button></div></div><div style="margin-top:7px"><input id="newMachine" maxlength="40" placeholder="例：マイジャグラーV"></div><div class="sheetRow"><button id="close">閉じる</button><button class="primary" id="add">追加</button></div><div id="machines"></div><div id="modeSettings" style="display:none"></div><div id="historyView" style="display:none"></div></div></div>
 <script>
 // スマホの意図しない拡大を防止
@@ -2193,7 +2193,15 @@ function render(){
     table.style.cssText='width:100%;table-layout:fixed;border-collapse:collapse;text-align:center';
     table.innerHTML='<thead><tr><th>ポイント</th><th>CZゲーム数</th><th>ATゲーム数</th></tr></thead>';
     const body=document.createElement('tbody');
-    const persist=()=>localStorage.setItem(KEY,JSON.stringify(state));
+    const recalc=()=>{
+      let total=0;
+      for(const row of d.aobutaRows){
+        total+=Number(row.cz)||0;
+        if(row.success){row.at=String(total);total=0;}
+        else if(String(row.at??'')!==''){total=0;}
+      }
+    };
+    const persist=()=>{recalc();localStorage.setItem(KEY,JSON.stringify(state));};
     const draw=()=>{
       body.innerHTML='';
       for(const row of d.aobutaRows){
@@ -2204,7 +2212,7 @@ function render(){
           const input=document.createElement('input');
           input.type='text';input.inputMode='numeric';input.value=row[key]??'';
           input.style.cssText='width:100%;min-width:0;box-sizing:border-box;text-align:center;font-size:16px;padding:8px 2px';
-          input.addEventListener('input',()=>{row[key]=input.value.replace(/[^0-9]/g,'');input.value=row[key];persist()});
+          input.addEventListener('input',()=>{row[key]=input.value.replace(/[^0-9]/g,'');input.value=row[key];persist();if(key==='cz'){Array.from(body.rows).forEach((tr,i)=>{if(d.aobutaRows[i].success)tr.cells[2].querySelector('input').value=d.aobutaRows[i].at;});}});
           td.appendChild(input);tr.appendChild(td);
         }
         body.appendChild(tr);
@@ -2212,7 +2220,7 @@ function render(){
     };
     table.appendChild(body);panel.appendChild(table);
     const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;margin-top:8px';
-    for(const [label,fn] of [['追加',()=>{d.aobutaRows.push({pt:'',cz:'',at:''});persist();draw()}],['削除',()=>{d.aobutaRows.pop();if(!d.aobutaRows.length)d.aobutaRows.push({pt:'',cz:'',at:''});persist();draw()}]]){
+    for(const [label,fn] of [['追加',()=>{d.aobutaRows.push({pt:'',cz:'',at:''});persist();draw()}],['CZ成功',()=>{const row=d.aobutaRows[d.aobutaRows.length-1];if(!row||String(row.cz??'')==='')return;row.success=true;persist();d.aobutaRows.push({pt:'',cz:'',at:''});persist();draw()}],['削除',()=>{d.aobutaRows.pop();if(!d.aobutaRows.length)d.aobutaRows.push({pt:'',cz:'',at:''});persist();draw()}]]){
       const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.style.flex='1';btn.onclick=fn;actions.appendChild(btn);
     }
     panel.appendChild(actions);root.appendChild(panel);draw();
