@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>小役カウンター v1.1.827</title>
+<title>小役カウンター v1.1.828</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -258,7 +258,7 @@ body:has(.counterGrid.kabaneriFortuneGrid) .counterGrid.kabaneriFortuneGrid{marg
 
 </main>
 <section id="entryModeScreen" hidden aria-label="入力モード選択"><h1>モードを選択</h1><button id="entryCounter" type="button">カウンターモード</button><button id="entryIncome" type="button">収支入力</button></section>
-<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.827</div></section>
+<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.828</div></section>
 <div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><div class="label" id="modalTitle">機種を追加</div><div style="display:flex;gap:8px;align-items:center"><button id="manageAdd" class="headerBtn" type="button" style="display:none">＋</button><button id="manageEdit" class="headerBtn" type="button" style="display:none">編集</button><button id="closeTop" class="headerBtn" type="button">閉じる</button></div></div><div style="margin-top:7px"><input id="newMachine" maxlength="40" placeholder="例：マイジャグラーV"></div><div class="sheetRow"><button id="close">閉じる</button><button class="primary" id="add">追加</button></div><div id="machines"></div><div id="modeSettings" style="display:none"></div><div id="historyView" style="display:none"></div></div></div>
 <script>
 // スマホの意図しない拡大を防止
@@ -800,17 +800,17 @@ localStorage.setItem(KEY,JSON.stringify(state));
  '通常':[['BB','#dc2626',[297.9,292.6,284.9,273.1]],['RB','#dc2626',[394.8,358.1,313.6,282.5]],['風鈴合算','#eab308',[9.68,9.45,9.06,8.64]]],
  'BIG':[['斜め風鈴','#eab308',[10,7,10,7]],['バラケ目','#38bdf8',[16384,16384,819.2,819.2]]],
  'REG':[['1枚役','#38bdf8',[8,8,7,7]],['バラケ目','#38bdf8',[16384,16384,16384,1092.3]],['ピース花火','#dc2626',null]],
- '花火チャレンジ':[['ハズレ','#38bdf8',[4.7,4.5,4.3,4.2]],['RTリプレイ','#2563eb',null]],
- '花火GAME':[['ハズレ','#38bdf8',[6.4,6,5.4,5.4]],['RTリプレイ','#2563eb',null]]
+ '花火チャレンジ':[['ハズレ','#38bdf8',[2.46875,2.323529,2.194444,2.135135]],['通常リプレイ','#2563eb',null]],
+ '花火GAME':[['ハズレ','#38bdf8',[4.368421,4,3.571429,3.571429]],['RTリプレイ','#2563eb',null]]
  };
  for(const [mode,items] of Object.entries(defs)){
   const d=m.modes[mode]||(m.modes[mode]={...blankData(),counters:[]});
   const old=d.counters||[];
   if(!m.lHanabiV2)d.lHanabiArchivedCounters=old.filter(c=>!items.some(x=>x[0]===c.name));
   d.counters=items.map(([name,color,rs])=>{
-   const saved=old.find(c=>c.name===name)||(name==='RTリプレイ'?d.lHanabiArchivedCounters?.find(c=>c.name==='リプレイ'||c.name==='RTリプレイ'):null);
+   const saved=old.find(c=>c.name===name)||(['RTリプレイ','通常リプレイ'].includes(name)?(old.find(c=>c.name==='RTリプレイ')||d.lHanabiArchivedCounters?.find(c=>c.name==='リプレイ'||c.name==='RTリプレイ')):null);
    const count=saved?.count??(name==='風鈴合算'?old.filter(c=>['風鈴A','風鈴B'].includes(c.name)).reduce((n,c)=>n+(Number(c.count)||0),0):0);
-   return {...saved,name,count,color,settingRates:rs?[...rs.slice(0,2).map(n=>'1/'+n),'','',...rs.slice(2).map(n=>'1/'+n)]:[],countOnly:name==='ピース花火'||name==='RTリプレイ',gameFormula:mode.startsWith('花火')&&name==='ハズレ'?'ハズレ+RTリプレイ':''};
+   return {...saved,name,count,color,settingRates:rs?[...rs.slice(0,2).map(n=>'1/'+n),'','',...rs.slice(2).map(n=>'1/'+n)]:[],countOnly:name==='ピース花火'||['RTリプレイ','通常リプレイ'].includes(name),gameFormula:mode.startsWith('花火')&&name==='ハズレ'?(mode==='花火チャレンジ'?'ハズレ+通常リプレイ':'ハズレ+RTリプレイ'):''};
   });
  }
  m.modeOrder=[...Object.keys(defs),'合成'];
