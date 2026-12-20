@@ -1,5 +1,5 @@
-// PWA v1.1.824: app shell offline, fresh HTML online, image caching.
-const CACHE='koyaku-pwa-v1.1.824';
+// PWA v1.1.825: app shell offline, fresh HTML online, image caching.
+const CACHE='koyaku-pwa-v1.1.825';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.allSettled(SHELL.map(async path=>{const response=await fetch(path,{cache:'reload'});if(response.ok)await cache.put(path,response);}));await self.skipWaiting();})());
