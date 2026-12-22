@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<title>小役カウンター v1.1.836</title>
+<title>小役カウンター v1.1.837</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -258,7 +258,7 @@ body:has(.counterGrid.kabaneriFortuneGrid) .counterGrid.kabaneriFortuneGrid{marg
 
 </main>
 <section id="entryModeScreen" hidden aria-label="入力モード選択"><h1>モードを選択</h1><button id="entryCounter" type="button">カウンターモード</button><button id="entryIncome" type="button">収支入力</button></section>
-<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.836</div></section>
+<section id="machineListScreen" class="machineListScreen" aria-label="機種一覧画面"><div class="machineListHeader"><div class="machineListTitle"><button id="machineListBack" class="mainBack" type="button" aria-label="モード選択に戻る" title="モード選択に戻る">&lt;</button><span>機種一覧</span></div><div class="machineListHeaderActions"><button id="machineListCreateBtn" class="machineListCreateBtn" type="button">新規作成</button><button id="machineListEditBtn" class="machineListEditBtn" type="button">編集</button></div></div><div id="machineListScreenItems" class="machineList"></div><div class="machineListVersion">Ver. 1.1.837</div></section>
 <div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><div class="label" id="modalTitle">機種を追加</div><div style="display:flex;gap:8px;align-items:center"><button id="manageAdd" class="headerBtn" type="button" style="display:none">＋</button><button id="manageEdit" class="headerBtn" type="button" style="display:none">編集</button><button id="closeTop" class="headerBtn" type="button">閉じる</button></div></div><div style="margin-top:7px"><input id="newMachine" maxlength="40" placeholder="例：マイジャグラーV"></div><div class="sheetRow"><button id="close">閉じる</button><button class="primary" id="add">追加</button></div><div id="machines"></div><div id="modeSettings" style="display:none"></div><div id="historyView" style="display:none"></div></div></div>
 <script>
 // スマホの意図しない拡大を防止
@@ -794,8 +794,8 @@ if(!state.machines['SバイオハザードRE:2']){
  const d=m.modes['通常']||(m.modes['通常']=blankData());
  const defs=[
  ['BB','#dc2626',[273.1,269.7,269.7,259.0,259.0,255.0]],
- ['単独RB','#dc2626',[630.15,574.88,474.90,448.88,364.09,364.09]],
- ['チェリーRB','#dc2626',[1456.36,1310.72,1092.27,1057.03,851.12,851.12]],
+ ['単独RB','#38bdf8',[630.15,574.88,474.90,448.88,364.09,364.09]],
+ ['チェリーRB','#38bdf8',[1456.36,1310.72,1092.27,1057.03,851.12,851.12]],
  ['ぶどう','#16a34a',[6.02,6.02,6.02,6.02,6.02,5.78]]
  ];
  if(!m.imJugglerV3){
@@ -807,6 +807,7 @@ if(!state.machines['SバイオハザードRE:2']){
   m.imJugglerV3=true;
   localStorage.setItem(KEY,JSON.stringify(state));
  }
+ for(const c of d.counters||[])if(['単独RB','チェリーRB'].includes(c.name))c.color='#38bdf8';
 }
 // ハナビ2機種を既存データを維持したまま機種一覧に追加
 ['S新ハナビ','Lハナビ'].forEach(name=>{
